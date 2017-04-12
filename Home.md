@@ -20,6 +20,9 @@ that you may not use a lot:
 `|`: The pipe. This is usually above the Enter key. It may look like two vertical lines stacked on top of each other.
 
 ## How does it work?
+
+### The STAM file
+
 To begin, create a new folder on your computer. You can create more folders inside of this folder, to as many levels as
 you want; STAM will read everything. Then create a text file (the file name can end in the extensions ".txt", ".text" or
 ".stam"). This text file will contain part (or all) of your game content.
@@ -111,6 +114,33 @@ You can put multiple blocks in the same text file, or split them between files. 
 one block in a file, they *have* to be separated by a `>>>`. For bigger adventures, you'll want to organize your scenes into 
 multiple files (one scene per file is best) and multiple folders.
 
+### The executable
+
+You'll need a copy of "Super Text Adventure Maker.exe" on a Windows computer. Place it in the same folder as your game files.
+
+### Validation
+
+STAM will make sure that all your files use the right symbols and have all the parts they need in order to work. To use this
+feature at any time, run the executable and choose the "validate a project" option. It will search for your game files, check
+each one for mistakes, and let you know what it finds.
+
+### Testing
+
+When you're ready to test your game, run the executable and choose the "build/test a project" option. All your files will be
+validated and then the game will start.
+
+### Sharing
+
+When your game is done, you'll want to share it with your friends. To make this simple, STAM can package all your game content
+into a single file. To do this, run the executable and choose the "package up a finished project" option. You'll be able to
+choose a name for the package, and it will be automatically created in the same folder as the executable. The file extension
+will be ".stam.game".
+
+To load a game package, place it in the same folder as the executable, then run the executable and choose the "play a game
+package" option.
+
+You can share a ".stam.game" file with others and they'll be able to play it on their own machine.
+
 ## Technical stuff
 
 ### Goals
@@ -130,6 +160,7 @@ spoiling the ending. The file extension will be ".stam.game". (DONE)
 
 ### Roadmap for the future
 Some nice-to-haves:
+- When testing a project, allow the user to jump to a scene by name.
 - Allow the player to configure the `What do you do?` text on each scene.
 - Variable storage, manipulation and response (so actions can have different results (or be unavailable) based on variable values, e.g. 
 `You don't have enough mana!`).
