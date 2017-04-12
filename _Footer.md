@@ -1,0 +1,1 @@
+STAM is distributed under the MIT license by [Isaac Lyman](http://isaaclyman.com).
