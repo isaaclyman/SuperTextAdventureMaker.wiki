@@ -2,7 +2,7 @@
 A super simple tool for creating text adventures. New features are coming soon!
 
 ## What is it?
-SuperTextAdventureMaker (STAM) is a tool that lets you create retro-style text adventures (interactive fiction) that can be played on Windows computers.
+Super Text Adventure Maker (STAM) is a tool that lets you create retro-style text adventures (interactive fiction) that can be played on Windows computers.
 
 Text adventures are a style of video game where on every turn the player sees a scene description and a set of actions. Each action can lead to a different scene. The player reads scenes and chooses actions until the game is over.
 
