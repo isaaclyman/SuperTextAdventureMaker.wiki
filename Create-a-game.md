@@ -1,0 +1,119 @@
+## The STAM file
+
+To begin, create a new folder on your computer. You can create more folders inside of this folder, to as many levels as
+you want; STAM will read everything. Then create a text file (the file name can end in the extensions ".txt", ".text" or
+".stam"). This text file will contain part (or all) of your game content.
+
+STAM text files are composed of *blocks*. Each block has a scene, a set of actions, and results for each action. A block
+looks like this:
+
+```
+enter forest > You enter a dark, forboding forest with an overgrown path.
+The wind chills you to the bone and it seems that you can hear howling
+in the distance. You need to find Meg quickly and get out of here.
+
+|s| Sneak carefully along the path, staying in the shadows.
+> You move cautiously, hoping not to become some creature's lunch.
+>> forest sneak
+
+|r| Run toward the center of the forest.
+> You break into a sprint, twigs snapping underfoot.
+>> forest run
+
+|c| Call Meg's name and listen for a response.
+> The howling stops suddenly, but you do not hear Meg.
+>> forest yell
+
+|cr| Cry softly to yourself.
+> You hear a rustle in the trees and your breath catches.
+>> forest cry
+
+>>>
+```
+
+The player will see something like this:
+
+```
+You enter a dark, forboding forest with an overgrown path. The wind
+chills you to the bone and it seems that you can hear howling in the
+distance. You need to find Meg quickly and get out of here.
+
+What do you do?
+
+(s) Sneak carefully along the path, staying in the shadows.
+(r) Run toward the center of the forest.
+(c) Call Meg's name and listen for a response.
+(cr) Cry softly to yourself.
+
+stam>
+```
+
+Suppose the player wants to sneak. They'll type "s" and press Enter:
+
+```
+stam> s
+
+You move cautiously, hoping not to become some creature's lunch.
+
+[Press ENTER to continue.]
+```
+
+When they press ENTER, they'll go to the next scene.
+
+Here's how blocks work:
+
+- The first part of the block is a "scene name". It's not case sensitive (capitalization doesn't matter). The first
+scene in the adventure will *not* have a scene name, but all the others will. The scene name can't have a `>` in it. The
+player will never see the scene name.
+- At the end of the scene name, put a `>` and then type the scene description. This is what the player will see when they
+arrive at the scene. The scene description can't have a `|` in it.
+- At the end of the scene description, on a new line, create actions.
+  - Before the list of actions, the player will see the text `What do you do?`
+  - You can create as many actions per scene as you want, but more than five is probably too many.
+  - Actions start with an abbreviation inside of pipes, `|a|` for example. The abbreviation is what the player will type
+to perform the action. An abbreviation can be as long as you want, but short ones are recommended.
+  - After the abbreviation, type the action description. The action description can't have a `>` in it.
+  - After the action description, on a new line, put a `>` and then an action result. This is usually a short description of
+what happens immediately after the player's action. This is optional.
+  - After the action description and the action result (if there is one), on a new line, put a `>>` and then a scene name.
+This should match the name of the scene you want the action to lead to. This is optional.
+  - Each action must have either an `>` action result, `>>` a scene name, or both. If there is an action result but no scene
+name, the player will see the action result and then be allowed to choose another action in the same scene. If there is a
+scene name but no action result, the player will go to the next scene as soon as the action is chosen. If there is both an
+action result and a scene name, the player will see the action result, followed by the text `[Press ENTER to continue.]`.
+When they press Enter, the window will be cleared and they will go to the next scene.
+  - If you only create one action and the abbreviation is empty (`||`), the action description will not be shown. The
+player will see `[Press ENTER to continue.]` and when they press Enter, they'll automatically go to the next scene.
+  - If there are no actions in a scene, that scene will be a Game Over.
+- End the block with a `>>>`.
+
+You can put multiple blocks in the same text file, or split them between files. It doesn't matter, but if there is more than
+one block in a file, they *have* to be separated by a `>>>`. For bigger adventures, you'll want to organize your scenes into
+multiple files (one scene per file is best) and multiple folders.
+
+## The executable
+
+You'll need a copy of "Super Text Adventure Maker.exe" on a Windows computer. Place it in the same folder as your game files.
+
+## Validation
+
+STAM will make sure that all your files use the right symbols and have all the parts they need in order to work. To use this
+feature at any time, run the executable and choose the "validate a project" option. It will search for your game files, check
+each one for mistakes, and let you know what it finds.
+
+## Testing
+
+When you're ready to test your game, run the executable and choose the "build/test a project" option. All your files will be
+validated and then the game will start.
+
+## Sharing
+
+When your game is done, you'll want to share it with your friends. To make this simple, STAM can package all your game content
+into a single file. To do this, run the executable and choose the "package up a finished project" option. You'll be able to
+choose a name for the package, and it will be automatically created in the same folder as the executable. The file extension
+will be ".stam.game".
+
+To load a game package, place it in the same folder as the executable, then run the executable and choose the "play a game
+package" option.
+
+You can share a ".stam.game" file with others and they'll be able to play it on their own machine.
