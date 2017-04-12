@@ -71,7 +71,7 @@ arrive at the scene. The scene description can't have a `|` in it.
   - Before the list of actions, the player will see the text `What do you do?`
   - You can create as many actions per scene as you want, but more than five is probably too many.
   - Actions start with an abbreviation inside of pipes, `|a|` for example. The abbreviation is what the player will type
-to perform the action. An abbreviation can be as long as you want, but short ones are recommended.
+to perform the action. An abbreviation can be as long as you want, but short ones are recommended. An abbreviation can't begin with a `:`.
   - After the abbreviation, type the action description. The action description can't have a `>` in it.
   - After the action description, on a new line, put a `>` and then an action result. This is usually a short description of
 what happens immediately after the player's action. This is optional.
