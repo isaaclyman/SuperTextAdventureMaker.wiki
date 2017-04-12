@@ -17,4 +17,4 @@ Nope. The grammar is simple and you don't need to know how to code. But you do n
 
 ## How do I get started?
 
-Visit the "Play a game" page to get started playing STAM games, or the "Create a game" page to learn how to create your own.  
+Visit [[Play a game|Play a game]] to get started playing STAM games, or [[Create a game|Create a game]] to learn how to create your own.  
